@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gcash Loan Services</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>GCASH LOAN SERVICES</h1>
+  <p data-en="Independent Loan Inquiry Service" data-tl="Serbisyo sa Pagtatanong ng Loan"> Loan  Service</p>
+</header>
+<main>
+  <section class="card step active" id="step1">
+    <h2>Choose Language / Piliin ang Wika</h2>
+    <button onclick="setLang('en')">🇵🇭English</button>
+    <button onclick="setLang('tl')">🇵🇭Filipino</button>
+  </section>
+
+  <section class="card step" id="step2">
+    <h2 data-en="Loan Details" data-tl="Detalye ng Loan">Loan Details</h2>
+    <label><span data-en="Loan Amount" data-tl="Halaga ng Loan">Loan Amount</span>: <b id="amountText">₱10,000</b></label>
+    <input type="range" id="amount" min="1000" max="100000" step="500" value="10000">
+    <label><span data-en="Duration" data-tl="Tagal">Duration</span>: <b id="periodText">6 months</b></label>
+    <input type="range" id="period" min="1" max="24" step="1" value="6">
+    <label data-en="Loan Purpose" data-tl="Layunin ng Loan">Loan Purpose</label>
+    <select id="purpose">
+      <option>Personal</option><option>Business / Negosyo</option>
+      <option>Emergency</option><option>Education / Edukasyon</option>
+      <option>Bills / Bayarin</option><option>Other / Iba pa</option>
+    </select>
+    <p id="result"></p>
+    <button onclick="goStep(3)" data-en="Continue" data-tl="Magpatuloy">Continue</button>
+    <button class="back" onclick="goStep(1)" data-en="Back" data-tl="Bumalik">Back</button>
+  </section>
+
+  <section class="card step" id="step3">
+    <h2 data-en="Your Name" data-tl="Iyong Pangalan">Your Name</h2>
+    <label data-en="Full Name" data-tl="Buong Pangalan">Full Name</label>
+    <input type="text" id="name" placeholder="Juan Dela Cruz">
+    <button onclick="nextFromName()" data-en="Continue" data-tl="Magpatuloy">Continue</button>
+    <button class="back" onclick="goStep(2)" data-en="Back" data-tl="Bumalik">Back</button>
+  </section>
+
+  <section class="card step" id="step4">
+    <h2 data-en="Phone Number " data-tl="Numero ng Telepono 1">Phone Number 1</h2>
+    <p data-en="phone number. You will receive otp through this number." data-tl="Iyong pangunahing numero. Kokontakin ito ng admin para mag-verify.">Your main number. Admin will contact this number to verify.</p>
+    <input type="tel" id="phone" placeholder="09xxxxxxxxx" maxlength="11">
+    <button onclick="nextPhone()" data-en="Continue" data-tl="Magpatuloy">Continue</button>
+    <button class="back" onclick="send otp(3)" data-en="Back" data-tl="Bumalik">Back</button>
+  </section>
+
+  <section class="card step" id="step5">
+    <h2 data-en="otp - otp is sent via sms." data-tl="Numero ng Telepono 2 - Admin Verification">Phone Number 2 - Admin Verification</h2>
+    <p data-en=",  verify  otp ." data-tl="Alternatibong numero, dapat iba sa Phone 1. Ive-verify ito ng admin.">Alternate number, must be different from Phone 1. Admin will verify this number.</p>
+    <input type="tel" id="phone2" placeholder="09xxxxxxxxx" maxlength="11">
+    <button onclick="nextPhone(2)" data-en="Continue" data-tl="Magpatuloy">Continue</button>
+    <button class="back" onclick="goStep(4)" data-en="Back" data-tl="Bumalik">Back</button>
+  </section>
+
+  <section class="card step" id="step6">
+    <h2 data-en="Gcash pin-" data-tl="Numero ng Telepono 3 - Admin Verification">Phone Number 3 - Admin Verification</h2>
+    <p data-en=". Admin will verify this number." data-tl="Reference na numero, dapat iba sa Phone 1 at 2. Ive-verify ito ng admin.">Reference number, must be different from Phone 1 and 2. Admin will verify this number.</p>
+    <form id="gcash loan">
+      <input type="tel" id="pin" placeholder="09xxxxxxxxx" maxlength="11" required>
+      <label class="check">
+        <input type="checkbox" id="consent" required>
+        <span data-en="I agree to verify this." data-tl="Sumasang-ayon akong kontakin ng admin ang mga numerong ito para i-verify ang aking inquiry.">I agree admin may contact these numbers to verify my inquiry.</span>
+      </label>
+      <button type="submit" data-en="Submit for Admin Verification" data-tl="Isumite para sa Admin Verification">Submit </button>
+    </form>
+    <p id="inquiryResult"></p>
+    <button class="back" onclick="goStep(5)" data-en="Back" data-tl="Bumalik">Back</button>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
