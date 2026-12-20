@@ -1,0 +1,16 @@
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font-family:Arial,sans-serif;background:#eef6ff;color:#222}
+header{background:linear-gradient(135deg,#007cff,#00b2ff);color:#fff;text-align:center;padding:28px 10px;border-radius:16px}
+header h1{margin:0;font-size:24px}
+main{max-width:520px;margin:20px auto}
+.card{background:#fff;padding:24px;margin-bottom:20px;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);display:none}
+.card.active{display:block}
+h2{color:#007cff;margin-top:0}
+label{display:block;margin-top:18px;font-weight:bold}
+input,select{width:100%;padding:13px;margin-top:8px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+input[type=range]{padding:0;accent-color:#007cff}
+.check{font-weight:normal;font-size:14px}
+.check input{width:auto}
+button{width:100%;padding:15px;margin-top:18px;background:#007cff;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer}
+button.back{background:#e6eef7;color:#173b65}
+#result,#inquiryResult{font-weight:bold;margin-top:16px;color:#173b65;line-height:1.5}
